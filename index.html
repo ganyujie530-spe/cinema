@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="极光影音">
+    <title>极光影音 - 手机云端版</title>
+    <style>
+        :root { --main-cyan: #00D2FF; --dark-bg: #050508; }
+        body { background: var(--dark-bg); color: white; font-family: sans-serif; margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow-x: hidden; }
+        .header { padding: 60px 20px 30px; text-align: center; width: 100%; background: linear-gradient(to bottom, #111, var(--dark-bg)); }
+        .logo { font-size: 14px; color: var(--main-cyan); letter-spacing: 5px; font-weight: bold; }
+        .title { font-size: 28px; margin-top: 10px; font-weight: 800; }
+
+        .main-box { width: 88%; max-width: 400px; background: #12121A; padding: 25px; border-radius: 20px; border: 1px solid #1F1F2E; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        input { width: 100%; background: #000; border: 1px solid #252535; color: #fff; padding: 15px; border-radius: 12px; box-sizing: border-box; font-size: 16px; margin-bottom: 20px; outline: none; }
+        input:focus { border-color: var(--main-cyan); }
+
+        select { width: 100%; background: #1A1A25; color: #fff; border: none; padding: 12px; border-radius: 10px; margin-bottom: 20px; outline: none; }
+
+        .btn-play { width: 100%; background: linear-gradient(90deg, #00D2FF, #0081FF); color: #000; border: none; padding: 18px; border-radius: 15px; font-size: 18px; font-weight: bold; active: transform: scale(0.98); }
+
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 88%; max-width: 400px; margin-top: 30px; }
+        .grid-item { background: #12121A; padding: 15px 5px; text-align: center; border-radius: 12px; font-size: 12px; color: #888; text-decoration: none; border: 1px solid #1F1F2E; }
+
+        .footer { margin-top: auto; padding: 30px; font-size: 10px; color: #444; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">AURORA ULTRA</div>
+        <div class="title">极光影音·手机版</div>
+    </div>
+
+    <div class="main-box">
+        <input type="text" id="vUrl" placeholder="在此粘贴视频播放地址...">
+        <select id="vEng">
+            <option value="https://jx.xmflv.cc/?url=">🚀 极速全能线路</option>
+            <option value="https://jx.jsonplayer.com/nom3u8/?url=">💎 尊享高清线路</option>
+            <option value="https://jx.aidouer.net/?url=">🛠️ 深度修复线路</option>
+        </select>
+        <button class="btn-play" onclick="handlePlay()">立即沉浸播放</button>
+    </div>
+
+    <div class="grid">
+        <a href="https://v.qq.com" class="grid-item">腾讯视频</a>
+        <a href="https://www.iqiyi.com" class="grid-item">爱奇艺</a>
+        <a href="https://m.bilibili.com" class="grid-item">Bilibili</a>
+    </div>
+
+    <div class="footer">
+        GANYUJIE STUDIO 商业授权版<br>
+        本工具仅供技术交流，请勿非法使用
+    </div>
+
+    <script>
+        function handlePlay() {
+            // 商业逻辑：简单的授权验证
+            const authKey = "GANYUJIE666"; // 您可以随时修改这个码
+            const url = document.getElementById('vUrl').value.trim();
+            const eng = document.getElementById('vEng').value;
+
+            if(!url) { alert("请先粘贴链接"); return; }
+
+            // 弹出授权码输入框
+            const userKey = prompt("请输入您的商业授权码：");
+            if (userKey === authKey) {
+                window.location.href = eng + url.split('?')[0];
+            } else {
+                alert("授权码无效，请联系管理员获取！");
+            }
+        }
+    </script>
+</body>
+</html>
